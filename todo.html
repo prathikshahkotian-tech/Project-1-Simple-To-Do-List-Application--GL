@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - To-Do List App</title>
+    <link rel="stylesheet" href="todo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login View -->
+        <div id="loginView" class="view active">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <h1><i class="fas fa-tasks"></i> Task Manager</h1>
+                    <p class="subtitle">Manage your daily tasks efficiently</p>
+                    
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="username">Username or Email</label>
+                            <input type="text" id="username" placeholder="Enter username or email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    
+                    <div class="auth-toggle">
+                        <p>Don't have an account? <a href="#" onclick="toggleAuthMode(event)">Sign up here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup View -->
+        <div id="signupView" class="view">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <h1><i class="fas fa-tasks"></i> Task Manager</h1>
+                    <p class="subtitle">Create your account</p>
+                    
+                    <form id="signupForm" onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signupUsername">Username</label>
+                            <input type="text" id="signupUsername" placeholder="Choose a username" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Sign Up</button>
+                    </form>
+                    
+                    <div class="auth-toggle">
+                        <p>Already have an account? <a href="#" onclick="toggleAuthMode(event)">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-tasks"></i> My Tasks</h1>
+                </div>
+                <div class="header-right">
+                    <span id="userDisplay" class="user-info"></span>
+                    <button class="btn-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <!-- Add Task Section -->
+                <section class="add-task-section">
+                    <h2>Add New Task</h2>
+                    <form id="taskForm" onsubmit="handleAddTask(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="taskTitle" placeholder="Task title" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="taskDescription" placeholder="Description (optional)" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Task Stats -->
+                <section class="task-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </section>
+
+                <!-- Tasks Display -->
+                <div class="tasks-container">
+                    <!-- Pending Tasks -->
+                    <section class="tasks-section">
+                        <h2><i class="fas fa-hourglass-end"></i> Pending Tasks</h2>
+                        <div id="pendingTasksList" class="tasks-list">
+                            <p class="empty-state">No pending tasks. Great job! 🎉</p>
+                        </div>
+                    </section>
+
+                    <!-- Completed Tasks -->
+                    <section class="tasks-section">
+                        <h2><i class="fas fa-check-circle"></i> Completed Tasks</h2>
+                        <div id="completedTasksList" class="tasks-list">
+                            <p class="empty-state">No completed tasks yet.</p>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- Edit Task Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Task</h2>
+                    <button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="editForm" onsubmit="handleEditTask(event)">
+                    <div class="form-group">
+                        <label for="editTitle">Task Title</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" rows="4"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notificationToast" class="notification"></div>
+    </div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
